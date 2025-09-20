@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เพิ่มอาหาร</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body{font-family:system-ui,"Noto Sans Thai",sans-serif;background:#f3f4f6;margin:0;padding:24px;color:#111827}
+    .wrap{max-width:720px;margin:auto}
+    h1{margin:0 0 16px}
+    .card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-bottom:20px}
+    .grid{display:grid;grid-template-columns:160px 1fr;gap:12px 16px;margin-bottom:16px}
+    .label{color:#6b7280;padding-top:8px}
+    input[type=text], select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .btn{display:inline-block;text-decoration:none;padding:10px 18px;border-radius:10px;border:1px solid #d1d5db;background:#f9fafb;color:#111827;font-weight:600;transition:.15s}
+    .btn:hover{opacity:.9}
+    .btn-green{background:#16a34a;border-color:#16a34a;color:#fff}
+    .btn-blue{background:#2563eb;border-color:#1d4ed8;color:#fff}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>🍲 เพิ่มอาหาร</h1>
+      <form action="AddNewFoodServlet" method="post">
+        <div class="grid">
+          <div class="label">ชื่ออาหาร</div>
+          <div><input type="text" name="foodName" required></div>
+
+          <div class="label">ประเภท</div>
+          <div>
+            <select name="foodType">
+              <option value="ต้ม">ต้ม</option>
+              <option value="ผัด">ผัด</option>
+              <option value="ทอด">ทอด</option>
+            </select>
+          </div>
+
+          <div class="label">สารอาหาร</div>
+          <div>
+            <label><input type="checkbox" name="nutrient" value="โปรตีน"> โปรตีน</label><br/>
+            <label><input type="checkbox" name="nutrient" value="ไขมัน"> ไขมัน</label><br/>
+            <label><input type="checkbox" name="nutrient" value="วิตามิน"> วิตามิน</label><br/>
+            <label><input type="checkbox" name="nutrient" value="คาร์โบไฮเดรต"> คาร์โบไฮเดรต</label>
+          </div>
+
+          <div class="label">รสเผ็ด</div>
+          <div>
+            <label><input type="radio" name="hotLevel" value="ไม่เผ็ด"> ไม่เผ็ด</label>&nbsp;
+            <label><input type="radio" name="hotLevel" value="เผ็ดน้อย"> เผ็ดน้อย</label>&nbsp;
+            <label><input type="radio" name="hotLevel" value="เผ็ดมาก"> เผ็ดมาก</label>
+          </div>
+
+          <div class="label">ราคา</div>
+          <div><input type="text" name="foodPrice"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-green" type="submit">➕ เพิ่มอาหาร</button>
+          <a class="btn btn-blue" href="showAllFood.jsp">📋 ดูรายการอาหาร</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
